@@ -1,0 +1,44 @@
+{
+  "id": "claude-usage-statusbar",
+  "name": "Claude 用量状态栏",
+  "version": "0.1.0",
+  "description": "在 Claude Desktop 输入框上方显示空闲/生成中状态胶囊，下方显示输出速度、Token 用量与缓存命中、总耗时/轮数与上下文占用；上下文窗口按模型自动识别（读取 Codex++ 请求日志与 Claude 会话记录）。",
+  "author": "zhuabaobao123",
+  "repository": "zhuabaobao123/codexpp-claude-usage-statusbar",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "preview": "assets/preview.png",
+  "screenshots": [
+    "assets/screenshots/generating.png",
+    "assets/screenshots/speed.png",
+    "assets/screenshots/cache.png",
+    "assets/screenshots/context.png",
+    "assets/screenshots/model-status.png"
+  ],
+  "keywords": [
+    "claude",
+    "claude-desktop",
+    "usage",
+    "statusline",
+    "token",
+    "cache",
+    "上下文",
+    "用量",
+    "状态栏"
+  ],
+  "engines": { "codexpp": 1 },
+  "backend": { "script": "backend.mjs" },
+  "config": {
+    "showModel": {
+      "type": "boolean",
+      "title": "显示模型名",
+      "description": "生成中时在输入框上方状态胶囊里显示模型名称",
+      "default": false
+    }
+  },
+  "claudeDesktop": {
+    "renderer": "renderer.js",
+    "styles": ["style.css"],
+    "methods": ["usage"]
+  }
+}

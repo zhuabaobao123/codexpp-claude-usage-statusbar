@@ -1,0 +1,276 @@
+.cpx-claude-usage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 6px auto 2px;
+  padding: 0;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  font: inherit;
+  font-size: 12px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  opacity: 0.78;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.cpx-claude-usage .cpx-cu-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.cpx-claude-usage .cpx-cu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 25px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 17px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.cpx-claude-usage .cpx-cu-item:hover,
+.cpx-claude-usage .cpx-cu-item[aria-expanded="true"] {
+  border-color: rgba(127, 127, 127, 0.32);
+  background: rgba(127, 127, 127, 0.1);
+}
+
+.cpx-claude-usage .cpx-cu-item:focus-visible {
+  outline: 2px solid #6688ef;
+  outline-offset: 1px;
+}
+
+.cpx-claude-usage .cpx-cu-item.cpx-cu-static {
+  cursor: default;
+}
+
+.cpx-claude-usage .cpx-cu-item.cpx-cu-static:hover {
+  border-color: transparent;
+  background: transparent;
+}
+
+.cpx-claude-usage .cpx-cu-item svg {
+  flex: 0 0 auto;
+  opacity: 0.72;
+}
+
+.cpx-claude-usage .cpx-cu-val {
+  font-weight: 550;
+}
+
+.cpx-claude-usage .cpx-cu-sep {
+  opacity: 0.5;
+}
+
+.cpx-claude-usage .cpx-cu-hit,
+.cpx-claude-usage .cpx-cu-dlabel,
+.cpx-claude-usage .cpx-cu-window {
+  font-weight: 400;
+}
+
+.cpx-cu-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9a9a9a;
+  display: inline-block;
+  flex: none;
+}
+
+.cpx-cu-status-dot.is-active {
+  background: #22a06b;
+}
+
+/* 输入框上方的状态胶囊 */
+.cpx-cu-status-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 2px 6px;
+}
+
+.cpx-cu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(127, 127, 127, 0.28);
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.07);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.82;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.cpx-cu-pill:hover,
+.cpx-cu-pill[aria-expanded="true"] {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.cpx-cu-pill:focus-visible {
+  outline: 2px solid #6688ef;
+  outline-offset: 1px;
+}
+
+/* ---------------- 指标浮层 ---------------- */
+.cpx-cu-pop {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: 302px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 15px 11px;
+  border: 1px solid rgba(0, 0, 0, 0.13);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(20, 27, 35, 0.14);
+  color: #1f1f1f;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  user-select: none;
+}
+
+.cpx-cu-pop[data-theme="dark"] {
+  color: #ececec;
+  background: #2a2a2a;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.cpx-cu-pop[hidden] {
+  display: none !important;
+}
+
+.cpx-cu-pop-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cpx-cu-pop-tlabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cpx-cu-pop-tlabel svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0.85;
+}
+
+.cpx-cu-pop-tval {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 500;
+}
+
+.cpx-cu-pop-rule {
+  margin: 8px 0 10px;
+  border-top: 1px solid rgba(127, 127, 127, 0.22);
+}
+
+.cpx-cu-tabs {
+  display: flex;
+  gap: 0;
+  padding: 3px;
+  margin-bottom: 10px;
+  border-radius: 7px;
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.cpx-cu-tab {
+  flex: 1;
+  min-width: 0;
+  min-height: 29px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.68;
+}
+
+.cpx-cu-tab.is-active {
+  background: #ffffff;
+  opacity: 1;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.cpx-cu-pop[data-theme="dark"] .cpx-cu-tab.is-active {
+  background: #3d3d3d;
+}
+
+.cpx-cu-rows[hidden] {
+  display: none;
+}
+
+.cpx-cu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.cpx-cu-pop[data-theme="dark"] .cpx-cu-row {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.cpx-cu-row .cpx-cu-label {
+  white-space: nowrap;
+}
+
+.cpx-cu-row strong.cpx-cu-val {
+  color: #1f1f1f;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpx-cu-pop[data-theme="dark"] .cpx-cu-row strong.cpx-cu-val {
+  color: #ececec;
+}
